@@ -21,5 +21,9 @@ Este script es un node de ROS2 que ejecuta trayectorias basadas en el G-code. Su
  * Se guarda la trayectoria calculada en un archivo CSV dentro de data/saved_trajectories/.
  * Se publica un mensaje en /arranca_logger_topic para iniciar el registro de datos.
 
+## parseo_gcode.py
 
-***
+
+## G-code
+
+
