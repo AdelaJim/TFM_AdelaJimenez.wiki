@@ -1,6 +1,8 @@
 Esta funcionalidad se ha desarrollado para interpretar un archivo G-code. Su principal función es extraer los puntos deseados y obtener los parámetros para la configuración de los diferentes periféricos. Para ello, se han desarollado varios archivos que se explican a continuación.
 
 ## move_l_gcode.py
+[move_l_gcode.py](https://github.com/AdelaJim/TFM_AdelaJimenez/blob/main/src/move_l_gcode.py)
+
 Este script es un node de ROS2 que ejecuta trayectorias basadas en el G-code. Su función principal es leer las trayeectorias definidas previamente, convertir estas posiciones y orientaciones a un formato adecuado para al generación y ejecuación de la trayectoria. Mediante el facotr de escala se pueden realiar ajsute de velocidad.  Para registrar los datos durante la ejecución, tiene un logger integrado.
 
 ### Funcionamiento
