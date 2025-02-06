@@ -24,6 +24,7 @@ Este script es un node de ROS2 que ejecuta trayectorias basadas en el G-code. Su
  * Se publica un mensaje en /arranca_logger_topic para iniciar el registro de datos.
 
 ## parseo_gcode.py
+[parseo_gcode.py](https://github.com/AdelaJim/TFM_AdelaJimenez/blob/main/workspace/ros_ur_driver/src/trayectories/trayectories/parseo_gcode.py)
 Este script es el encargado de interpretar archivos G-code y extraer la información relevante para la ejecución de trayectorias en un robot UR10. Su propósito principal es leer los comandos G-code y extraer datos, que serán utilizados en move_l_gcode.py como:
 * Posiciones y orientaciones (X, Y, Z, I, J, K, W).
 * Velocidad de impresión (F).
@@ -49,6 +50,7 @@ Este script es el encargado de interpretar archivos G-code y extraer la informac
 ![{FE50A967-D0A5-412A-8DAC-F84F030E126A}](https://github.com/user-attachments/assets/4756ea9c-9b03-42ff-92d7-f95d8a541edc)
 
 ## G-code
+[generated_gcode.gcode](https://github.com/AdelaJim/TFM_AdelaJimenez/blob/main/workspace/ros_ur_driver/src/trayectories/data/generated_gcode.gcode)
 Para que parseo_gcode.py funcione correctamente, el archivo G-code debe seguir un formato estructurado. Se permiten líneas de comentarios, indicadas con ; que serán ignoradas durante el procesamiento:
 
 ![{E077C2FC-9034-4FC8-905D-606AE07EC11A}](https://github.com/user-attachments/assets/cbaa1e46-6922-4ca2-bdc2-5df8f429c224)
