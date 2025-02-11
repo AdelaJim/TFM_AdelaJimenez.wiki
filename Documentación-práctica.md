@@ -11,7 +11,7 @@ Este módulo se encarga de interpretar archivos G-code y transformar sus instruc
 - Desarrollar un nodo en ROS 2 capaz de interpretar estos datos y convertirlos en trayectorias para el UR10.
 - Optimizar la planificación de movimientos para mejorar la precisión y evitar colisiones.
 
-### Integración del Sistema de temperatura de la Cama de Impresión en ROS 2
+### Integración del control de temperatura de la Cama de Impresión en ROS 2
 La cama de impresión requiere un control de temperatura preciso para garantizar la calidad de fabricación. Este módulo se encargará de sincronizar y gestionar la temperatura  dentro del entorno ROS 2.
 - El desarrollo del regulador de temperatura ya está realizado, por lo que ahora se trabajará en su integración con el entorno ROS 2.
 - Diseñar una comunicación eficiente entre ROS 2 y el regulador de temperatura para permitir ajustes en tiempo real durante la ejecución de la trayectoria.
