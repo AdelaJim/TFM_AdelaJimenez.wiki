@@ -5,7 +5,7 @@ Bienvenido a la documentación del desarrollo de este proyecto, cuyo objetivo es
 Este proyecto es una continuación del trabajo realizado por Miguel Lerín Alonso en su TFM "Diseño, Implementación y Validación de Arquitectura en ROS2 para Estación Robotizada de Fabricación Aditiva". Asimismo, se desarrolla en colaboración con el equipo de Ingenia 2024-2025, con el objetivo de seguir avanzando en su integración y optimización.
 
 # 3. Estructura 
-### Implementación del Módulo de Lectura y Ejecución de Trayectorias desde G-code
+### Módulo de Lectura y Ejecución de Trayectorias desde G-code
 Este módulo se encarga de interpretar archivos G-code y transformar sus instrucciones en movimientos para el UR10. Su implementación optimiza la generación de trayectorias y facilita el control del proceso de impresión.
 - Adaptar el sistema de interpretación de G-code para extraer información relevante como posición, orientación, velocidad de impresión y control de temperatura.
 - Desarrollar un nodo en ROS 2 capaz de interpretar estos datos y convertirlos en trayectorias para el UR10.
