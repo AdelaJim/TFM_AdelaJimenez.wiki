@@ -12,7 +12,7 @@ Este módulo se encarga de interpretar archivos G-code y transformar sus instruc
 - Optimizar la planificación de movimientos para mejorar la precisión y evitar colisiones.
 
 ## Integración del control de temperatura de la Cama de Impresión en ROS 2
-La cama de impresión requiere un control de temperatura preciso para garantizar la calidad de fabricación. Este módulo se encargará de sincronizar y gestionar la temperatura  dentro del entorno ROS 2.
+La cama de impresión requiere un control de temperatura preciso para garantizar la calidad de fabricación. Este módulo se encargará de sincronizar y gestionar la temperatura.
 - El desarrollo del regulador de temperatura ya está realizado, por lo que ahora se trabajará en su integración con el entorno ROS 2.
 - Diseñar una comunicación eficiente entre ROS 2 y el regulador de temperatura para permitir ajustes en tiempo real durante la ejecución de la trayectoria.
 - Garantizar la sincronización de los parámetros térmicos con la ejecución del G-code.
