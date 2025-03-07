@@ -13,6 +13,7 @@ Los principales nodos son:
 - **Nodo de lectura desde G-code:** Extrae la información relevante de los archivos G-code, donde está definida la trayectoria y  los parámetros de configuración.
 - **Nodo de control de temperatura de la cama:** Se encarga de regular y comunicarse con el controlador para garantizar una temperatura óptima para la impresión.
 - **Nodo Maestro:** Se encarga de coordinar toda la información desde el resto de nodos, asegurando que cada módulo cumple su función. Además, es el encargado de definir el flujo de trabajo.
+- Nodo de registro: Se trata de un nodo externo, encargado de la supervisión y el almacenamiento de datos en el sistema.
 
 Gracias a este enfoque, la integración de componentes es mucho más eficiente y facilita la implementación de mejoras sin afectar al sistema.
 ## Lectura y ejecución de trayectoria desde G-code
