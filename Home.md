@@ -1,5 +1,5 @@
 # 1. Introducción
-Bienvenido a la documentación del desarrollo de este proyecto, cuyo objetivo es la integración de lso distintos componentes en ROS 2 para la implementación de una célula robótica con un UR10 destinada a la fabricación aditiva no plana. En esta wiki se registrarán los distintos módulos y funcionalidades desarrolladas.
+Bienvenido a la documentación del desarrollo de este proyecto, cuyo objetivo es la integración de los distintos componentes en ROS 2 para la implementación de una célula robótica con un UR10 destinada a la fabricación aditiva no plana. En esta wiki se registrarán los distintos módulos y funcionalidades desarrolladas.
 
 # 2. Objetivos
 Este proyecto es una continuación del trabajo realizado por Miguel Lerín Alonso en su TFM "Diseño, Implementación y Validación de Arquitectura en ROS2 para Estación Robotizada de Fabricación Aditiva". Asimismo, se desarrolla en colaboración con el equipo de Ingenia 2024-2025, con el objetivo de seguir avanzando en su integración y optimización.
