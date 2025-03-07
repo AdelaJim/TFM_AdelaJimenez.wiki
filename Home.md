@@ -6,13 +6,20 @@ Este proyecto es una continuación del trabajo realizado por Miguel Lerín Alons
 
 # 3. Estructura 
 ## Arquitectura
-wip
+El sistema desarrollado se basa en una arquitectura modular, mediante la implementación de diferentes nodos en ROS2. De esta manera, cada nodo es el encargado de una funcionalidad específica. Esta estructura se ha diseñado para garantizar una mayor escalabilidad y flexibilidad, permitiendo la integración de nuevas funcionalidades en un futuro.
+Los principales nodos son: 
+- **Nodo de cálculo de la trayectoria:** Se encarga de calcular la trayectoria, en función del número de puntos, su complejidad y la pose inicial del UR.
+- **Nodo de Acción:** Es el encargado de comunicar las acciones de seguimiento y ejecución de trayectorias.
+- **Nodo de lectura desde G-code:** Extrae la información relevante de los archivos G-code, donde está definida la trayectoria y  los parámetros de configuración.
+- **Nodo de control de temperatura de la cama:** Se encarga de regular y comunicarse con el controlador para garantizar una temperatura óptima para la impresión.
+- **Nodo Maestro:** Se encarga de coordinar toda la información desde el resto de nodos, asegurando que cada módulo cumple su función. Además, es el encargado de definir el flujo de trabajo.
+
+Gracias a este enfoque, la integración de componentes es mucho más eficiente y facilita la implementación de mejoras sin afectar al sistema.
 ## Lectura y ejecución de trayectoria desde G-code
 Este módulo se encarga de interpretar archivos G-code y transformar sus instrucciones en movimientos para el UR10. Su implementación optimiza la generación de trayectorias y facilita el control del proceso de impresión.
 - Adaptar el sistema de interpretación de G-code para extraer información relevante como posición, orientación, velocidad de impresión y control de temperatura.
 - Desarrollar un nodo en ROS 2 capaz de interpretar estos datos y convertirlos en trayectorias para el UR10.
 - Optimizar la planificación de movimientos para mejorar la precisión y evitar colisiones.
-
 ## Integración del control de temperatura de la Cama de Impresión
 La cama de impresión requiere un control de temperatura preciso para garantizar la calidad de fabricación. Este módulo se encargará de sincronizar y gestionar la temperatura.
 - El desarrollo del regulador de temperatura ya está realizado, por lo que ahora se trabajará en su integración con el entorno ROS 2.
