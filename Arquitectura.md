@@ -10,5 +10,5 @@ El sistema desarrollado se basa en una arquitectura modular, mediante la impleme
 ## SuperLoggerNode()
 Este nodo externo, ya ha sido implementado en trabajos anteriores. Se encarga de supervisar y almacenar datos en el sistema en tiempo real, para el análisis y validación de la trayectoria.
 Registra las posiciones articulares del robot y su estado. Para facilitar el análisis de posterior, dichos datos se exportan en formato CSV.
-Este registro comienza gracias a la publicacion del topic _/arranca_logger_topic_
+Este registro comienza gracias a la publicación del topic _/arranca_logger_topic_
 
