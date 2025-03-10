@@ -3,22 +3,27 @@ El sistema desarrollado se basa en una arquitectura modular, mediante la impleme
 
 ## CartesianPathNode()
 Este nodo, implementado durante el ediciones anteriores del INGENIA y en el TFM anteriores,  es el encargado de calcular la trayectoria en función de los puntos introducidos, la posición inicial y el número de puntos. 
+
 Su estructura es: 
 
 ## MyActionClientNode()
 Igual al anterior, este nodo ya estaba implementado y se encarga de la ejecución de la trayectoria una vez ha sido calculada. De esta forma se asegura que no hay ninguna colisión.
-Su estrucutura es:
+
+Su estructura es:
 
 ## GcodeParserNode()
 Este nodo es el encargado de leer los parámetros de impresión y las posiciones desde el archivo G-code. Una vez han sido leidos, se transmiten al nodo Master mediante topics. 
+
 Su estructura es: 
 
 ## TemperatureControllerNode()
 Gracias a este nodo, se consigue la comunicación con la placa esp32 encargada de controlar la temperatura de la cama de impresión. Este nodo mantiene la comunicación con la placa mediante puerto serial. Se comunica con el nodo Master mediante la publicación de topics.
+
 Su estructura es: 
 
 ## MasterNode()
 Este nodo es el nodo Maestro y recibe los diferentes topics y los redirige según sea necesario. De la misma manera, se encarga de establecer el flujo de trabajo durante todo el proceso de impresión. 
+
 Su estructura es: 
 
 
