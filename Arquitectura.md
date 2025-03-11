@@ -12,8 +12,40 @@ Igual al anterior, este nodo ya estaba implementado y se encarga de la ejecució
 Su estructura es:
 
 ## GcodeParserNode()
-Este nodo es el encargado de leer los parámetros de impresión y las posiciones desde el archivo G-code. Una vez han sido leidos, se transmiten al nodo Master mediante topics. 
+Este nodo es el encargado de leer los parámetros de impresión y las posiciones desde el archivo G-code. Una vez han sido leidos, se distribuyen al nodo Master mediante topics. 
+Para ver los diferentes datos extraidos, pu
 
+Funcionalidad:
+
+Leer la trayectoria de impresión desde el G-code.
+
+Extraer y publicar datos como:
+
+Posición (X, Y, Z).
+
+Orientación (I, J, K, W).
+
+Velocidad de impresión.
+
+Temperatura de la cama y del extrusor.
+
+Estado de los motores (ON/OFF).
+
+Comunicación:
+
+Publica en:
+
+/gcode/positions (String): Datos de trayectoria.
+
+/gcode/temp_cama (Float64): Temperatura de la cama.
+
+/gcode/temp_extrusor (Float64): Temperatura del extrusor.
+
+/gcode/motores_on (Bool): Estado de los motores.
+
+Suscribe a:
+
+/master/setup_done (Bool): Confirmación de que el sistema está listo.
 Su estructura es: 
 
 ## TemperatureControllerNode()
