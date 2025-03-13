@@ -1,6 +1,9 @@
 El sistema desarrollado se basa en una arquitectura modular, mediante la implementación de diferentes nodos en ROS2. De esta manera, cada nodo es el encargado de una funcionalidad específica. Esta estructura se ha diseñado para garantizar una mayor escalabilidad y flexibilidad, permitiendo la integración de nuevas funcionalidades en un futuro.
+
+Script donde podemos ver esta arquitectura implementada: [move_l_nodes.py](https://github.com/AdelaJim/TFM_AdelaJimenez/blob/main/workspace/ros_ur_driver/src/trayectories/trayectories/move_l_nodes.py)
+
 + poner foto del diagrama de nodos 
-+ poner enlace al .py, cuando haga push
+
 
 ## _CartesianPathNode_
 Este nodo, implementado durante el ediciones anteriores del INGENIA y en el TFM anteriores,  es el encargado de calcular la trayectoria en función de los puntos introducidos, la posición inicial y el número de puntos, antes de ser ejecutadas.
@@ -50,21 +53,28 @@ Su funcionamiento consiste en:
 
 La comunicación se realiza mediante los siguientes topics:
 - _/trayectory/temp_ok_ : Indica que la temperatura ha sido alcanzada.
-- _/trayectoy/temp_cama : Indica la temperatura de consigna para el regulador
-- _/monitor/temp_cama : Permite el monitoreo de la temperatura actual
+- _/trayectoy/temp_cama_ : Indica la temperatura de consigna para el regulador
+- _/monitor_temp_cama_ : Permite el monitoreo de la temperatura actual
 
 Mensajes Seriales:
 - Entrada: Temperatura de consigna (temp_cons).
 - Salida: Valores de temperatura actual y  TEMP_OK cuando la temperatura es estable e igual a la de consigna.
 
 ## _MasterNode_
-Este nodo es el nodo Maestro y recibe los diferentes topics y los redirige según sea necesario. De la misma manera, se encarga de establecer el flujo de trabajo durante todo el proceso de impresión. 
+Este nodo es el nodo Maestro y recibe los diferentes topics y los redirige según sea necesario. De la misma manera, se encarga de establecer el flujo de trabajo entre los diferentes estados e funcionamiento durante todo el proceso de impresión.
 
+Estados de funcionamiento: 
+- **INCIO**: Se verifica que se han leido correctamente los datos de temperatura desde el Gcode 
+- **SETUP**: Se inicia el proceso de calentamiento de la cama y del extrusor. También se realizan unos movimientos de aproximación y calibración.
+- **EJECUTAR TRAYECTORIA**: Una vez completado el proceso de setup, se calcula la trayectoria y se prosigue a la ejecución. Durante este proceso, se monitorea la temperatura de los periféricos.
+- **SHUTDOWN**: Una vez se ha completado la trayectoria, se procede al apagado de los periféricos.
+- **ERROR**: En caso de alguna anomalia de funcionamiento, se activa, provocando la detención.
++ diagrama de los diferentes estados de funcionamiento. 
 
-
+La comunicación se realiza mediante topics que interactuan con los diferentes nodos. En la siguiente imagen podemos ver un cuadro resumen de estos topics.
 
 + tabla resumen de los diferentes topic, tipo, publisher y suscriber
-+ diagrama de los diferentes estados de funcionamiento. 
+
 
 ## _SuperLoggerNode_
 Este nodo externo, ya ha sido implementado en trabajos anteriores. Se encarga de supervisar y almacenar datos en el sistema en tiempo real, para el análisis y validación de la trayectoria.
