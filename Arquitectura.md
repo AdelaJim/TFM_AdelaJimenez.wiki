@@ -73,7 +73,7 @@ Estados de funcionamiento:
 
 La comunicación se realiza mediante topics que interactuan con los diferentes nodos. En la siguiente imagen podemos ver un cuadro resumen de estos topics.
 
-+ tabla resumen de los diferentes topic, tipo, publisher y suscriber
+![{5C11C49B-8A2D-4EB4-9810-EE208FCCC5D1}](https://github.com/user-attachments/assets/9feab25f-6de2-4550-bfba-0899ec02acbd)
 
 
 ## _SuperLoggerNode_
