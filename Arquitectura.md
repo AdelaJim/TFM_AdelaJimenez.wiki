@@ -2,7 +2,8 @@ El sistema desarrollado se basa en una arquitectura modular, mediante la impleme
 
 Script donde podemos ver esta arquitectura implementada: [move_l_nodes.py](https://github.com/AdelaJim/TFM_AdelaJimenez/blob/main/workspace/ros_ur_driver/src/trayectories/trayectories/move_l_nodes.py)
 
-+ poner foto del diagrama de nodos 
+
+![Screenshot_2025-03-14-18-18-29-025_com yygg note app](https://github.com/user-attachments/assets/f86c5863-8956-4c68-9fec-4dc780dc38ef)
 
 
 ## _CartesianPathNode_
