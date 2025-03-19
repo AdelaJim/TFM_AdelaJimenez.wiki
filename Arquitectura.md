@@ -19,7 +19,8 @@ La comunicación se realiza mediante:
 
 
 ## _MyActionClientNode_
-Igual al anterior, este nodo ya estaba implementado y se encarga de la ejecución de la trayectoria una vez ha sido calculada, enviando los comandos al UR. 
+Este nodo es el encargado de recibir la trayectoria calculada y enviarla al robot para su ejecución utilizando MoveIt! Se comunica con el servidor de ejecución de trayectorias y se asegura de que los movimientos sean ejecutados en el orden correcto, respetando las velocidades y restricciones definidas.
+
 
 Su funcionamiento consiste en:
 - Recibir la trayectoria planificada por _CartesianPathNode_
