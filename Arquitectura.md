@@ -53,8 +53,8 @@ Su funcionamiento consiste en:
 - Monitorear continuamente la temperatura de la cama.
 
 La comunicación se realiza mediante los siguientes topics:
-- _/trayectory/temp_ok_ : Indica que la temperatura ha sido alcanzada.
-- _/trayectoy/temp_cama_ : Indica la temperatura de consigna para el regulador
+- _/trajectoy/temp_ok_ : Indica que la temperatura ha sido alcanzada.
+- _/trajectoy/temp_cama_ : Indica la temperatura de consigna para el regulador
 - _/monitor_temp_cama_ : Permite el monitoreo de la temperatura actual
 
 Mensajes Seriales:
@@ -74,8 +74,7 @@ Estados de funcionamiento:
 
 La comunicación se realiza mediante topics que interactuan con los diferentes nodos. En la siguiente imagen podemos ver un cuadro resumen de estos topics.
 
-![{5C11C49B-8A2D-4EB4-9810-EE208FCCC5D1}](https://github.com/user-attachments/assets/9feab25f-6de2-4550-bfba-0899ec02acbd)
-
+![{ED4626F4-7746-4836-953E-6AFB34842EAB}](https://github.com/user-attachments/assets/56c2db46-679f-49de-b846-aad9d3958308)
 
 ## _SuperLoggerNode_
 Este nodo externo, ya ha sido implementado en trabajos anteriores. Se encarga de supervisar y almacenar datos en el sistema en tiempo real, para el análisis y validación de la trayectoria.
