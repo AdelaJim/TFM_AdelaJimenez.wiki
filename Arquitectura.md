@@ -50,7 +50,7 @@ Gracias a este nodo, se consigue la comunicación con la placa esp32 encargada d
 Su funcionamiento consiste en: 
 - Recibir la temperatura objetivo desde _GcodeParserNode_.
 - Enviar el valor de temperatura por puerto serie a Arduino.
-- Esperar la confirmación de TEMP_OK 
+- Esperar la confirmación de _TEMP_OK_
 - Monitorear continuamente la temperatura de la cama.
 
 La comunicación se realiza mediante los siguientes topics:
@@ -59,8 +59,8 @@ La comunicación se realiza mediante los siguientes topics:
 - _/monitor_temp_cama_ : Permite el monitoreo de la temperatura actual
 
 Mensajes Seriales:
-- Entrada: Temperatura de consigna (temp_cons).
-- Salida: Valores de temperatura actual y  TEMP_OK cuando la temperatura es estable e igual a la de consigna.
+- Entrada: Temperatura de consigna (_temp_cons_).
+- Salida: Valores de temperatura actual y  _TEMP_OK_ cuando la temperatura es estable e igual a la de consigna.
 
 ## _MasterNode_
 Este nodo es el nodo Maestro y recibe los diferentes topics y los redirige según sea necesario. De la misma manera, se encarga de establecer el flujo de trabajo entre los diferentes estados e funcionamiento durante todo el proceso de impresión.
