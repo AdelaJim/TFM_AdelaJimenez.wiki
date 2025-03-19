@@ -7,12 +7,12 @@ Script donde podemos ver esta arquitectura implementada: [move_l_nodes.py](https
 
 
 ## _CartesianPathNode_
-Este nodo, implementado durante el ediciones anteriores del INGENIA y en el TFM anteriores,  es el encargado de calcular la trayectoria en función de los puntos introducidos, la posición inicial y el número de puntos, antes de ser ejecutadas.
+Este nodo se encarga del cálculo de trayectorias en espacio cartesiano antes de ser ejecutadas por el robot. Se encarga de convertir los waypoints generados a partir del G-code en una trayectoria continua y optimizada que pueda ser ejecutada de manera fluida y precisa por el robot UR10.
 
 Su funcionamiento consiste en:
-- Generar la trayectoria cartesiana considerando restricciones y colisiones.
-- Calcular velocidades y tiempos de ejecución optimizados.
-- Guardar la trayectoria generada para futuras validaciones.
+- Recibe los waypoints en coordendas cartesianas
+- Ajusta la trayectoria para asegurar un movimiento fluido, asegurando la continuidad y seguridad de la trayectoria.
+- Retorna la trayectoria generada en coordenadas articulares para su ejecución.
 
 La comunicación se realiza mediante:
 - Servicio ROS 2 (_GetCartesianPath_): Recibe waypoints desde _MasterNode_ y devuelve la trayectoria planificada.
