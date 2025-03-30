@@ -8,10 +8,10 @@ El sistema de control del extrusor se basa en los siguientes componentes:
 
 1. **Interfaz de comunicación**
 La comunicación se realiza mediante el envío y recepción de mensajes a través del puerto serie:
-- Desde ROS 2 se envían: 
+- Desde ROS 2 se envían ([move_l_nodes.py](https://github.com/AdelaJim/TFM_AdelaJimenez/blob/main/workspace/ros_ur_driver/src/trayectories/trayectories/move_l_nodes.py)): 
   * La temperatura de consigna del extrusor (extraída del G-code).
   * El estado de los motores (ON/OFF), también indicado en el G-code.
-- El microcontrolador envía:
+- El microcontrolador envía (ENLACE AL .INO):
   * La temperatura actual durante el calentamiento. 
   * La señal "TEMP_OK" cuando se ha alcanzado la temperatura solicitada.
 
@@ -23,5 +23,5 @@ Este proceso está gestionado por el nodo ExtruderControllerNode.
 - Placa de control ESP8266 encargada de regular el cartucho calefactor del extrusor y activar o desactivar los motores de extrusión.
 
 A continuació se muestra en esquema del hardware y las comexiones.
-
+FOTO DEL ESQUEMA
 WIP
