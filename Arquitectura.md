@@ -42,8 +42,8 @@ La comunicación se realiza mediante los siguientes topics:
 - _/gcode/motores_on_ : Estado de los motores.
 - _/gcode/vel_impresion_ : Velocidad de impresión
 
-## _TemperatureControllerNode_
-Gracias a este nodo, se consigue la comunicación con la placa esp32 encargada de controlar la temperatura de la cama de impresión. Este nodo mantiene la comunicación con la placa mediante puerto serial. Se comunica con el nodo Master mediante la publicación de topics.
+## _BedControllerNode_
+Gracias a este nodo, se consigue la comunicación con la placa Arduino encargada de controlar la temperatura de la cama de impresión. Este nodo mantiene la comunicación con la placa mediante puerto serial. Se comunica con el nodo Master mediante la publicación de topics.
 
 [Ver más detalles sobre el controlador](https://github.com/AdelaJim/TFM_AdelaJimenez/wiki/Integraci%C3%B3n-del-control-de-temperatura-de-la-Cama-de-Impresi%C3%B3n)
 
@@ -54,13 +54,36 @@ Su funcionamiento consiste en:
 - Monitorear continuamente la temperatura de la cama.
 
 La comunicación se realiza mediante los siguientes topics:
-- _/trajectoy/temp_ok_ : Indica que la temperatura ha sido alcanzada.
+- _/check/cama_ok_: Indica que la temperatura ha sido alcanzada.
 - _/trajectoy/temp_cama_ : Indica la temperatura de consigna para el regulador
-- _/monitor_temp_cama_ : Permite el monitoreo de la temperatura actual
+- _/monitor/temp_cama_ : Permite el monitoreo de la temperatura actual
 
 Mensajes Seriales:
 - Entrada: Temperatura de consigna (_temp_cons_).
 - Salida: Valores de temperatura actual y  _TEMP_OK_ cuando la temperatura es estable e igual a la de consigna.
+
+## _ExtruderControllerNode_
+Este nodo se encarga de la comunicación con el Arduino que controla deposición. Este nodo mantiene la comunicación con la placa mediante puerto serial. Se comunica con el nodo Master mediante la publicación de topics.
+
+[Ver más detalles sobre el controlador](https://github.com/AdelaJim/TFM_AdelaJimenez/wiki/Comunicaci%C3%B3n-y-control-del-extrusor)
+
+Su funcionamiento consiste en: 
+- Recibir la temperatura objetivo desde _GcodeParserNode_.
+- Enviar el valor de temperatura por puerto serie a Arduino.
+- Esperar la confirmación de _TEMP_OK_
+- Enviar las velocidades/ flujo de impresión al controlador.
+- Monitorear continuamente la temperatura.
+
+
+La comunicación se realiza mediante los siguientes topics:
+- _/check/ext_ok: Indica que la temperatura ha sido alcanzada.
+- _/trajectoy/temp_cama_ : Indica la temperatura de consigna para el regulador
+- _/monitor/temp_extrusor_ : Permite el monitoreo de la temperatura actual
+
+Mensajes Seriales:
+- Entrada: Temperatura de consigna (_temp_cons_) y velocidades de impresión.
+- Salida: Valores de temperatura actual y  _TEMP_OK_ cuando la temperatura es estable e igual a la de consigna.
+
 
 ## _MasterNode_
 Este nodo es el nodo Maestro y recibe los diferentes topics y los redirige según sea necesario. De la misma manera, se encarga de establecer el flujo de trabajo entre los diferentes estados e funcionamiento durante todo el proceso de impresión.
@@ -70,12 +93,12 @@ Estados de funcionamiento:
 - **SETUP**: Se inicia el proceso de calentamiento de la cama y del extrusor. También se realizan unos movimientos de aproximación y calibración.
 - **EJECUTAR TRAYECTORIA**: Una vez completado el proceso de setup, se calcula la trayectoria y se prosigue a la ejecución. Durante este proceso, se monitorea la temperatura de los periféricos.
 - **SHUTDOWN**: Una vez se ha completado la trayectoria, se procede al apagado de los periféricos.
-- **ERROR**: En caso de alguna anomalia de funcionamiento, se activa, provocando la detención.
+- **ERROR**: En caso de alguna anomalia de funcionamiento, se activa, provocando la detención.  (Este modo solo contempla algunos errores por ahora)
 + diagrama de los diferentes estados de funcionamiento. 
 
 La comunicación se realiza mediante topics que interactuan con los diferentes nodos. En la siguiente imagen podemos ver un cuadro resumen de estos topics.
 
-![{ED4626F4-7746-4836-953E-6AFB34842EAB}](https://github.com/user-attachments/assets/56c2db46-679f-49de-b846-aad9d3958308)
+![{34F8B511-767A-45F3-BC27-1C2E489A59F4}](https://github.com/user-attachments/assets/9b897183-a4b7-4522-9333-eb6cbd68ed60)
 
 ## _SuperLoggerNode_
 Este nodo externo, ya ha sido implementado en trabajos anteriores. Se encarga de supervisar y almacenar datos en el sistema en tiempo real, para el análisis y validación de la trayectoria.
