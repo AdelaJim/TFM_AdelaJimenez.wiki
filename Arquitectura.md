@@ -4,6 +4,7 @@ Script donde podemos ver esta arquitectura implementada: [move_l_nodes.py](https
 
 
 ![Screenshot_2025-03-30-14-03-51-914_com yygg note app](https://github.com/user-attachments/assets/cb9e6060-eefb-4a68-9aa2-782a47a81dd5)
+![rqt_style_master_centered_no_otros](https://github.com/user-attachments/assets/d09bf724-b80d-4575-91df-691e845be346)
 
 
 
@@ -77,7 +78,7 @@ Su funcionamiento consiste en:
 
 
 La comunicación se realiza mediante los siguientes topics:
-- _/check/ext_ok: Indica que la temperatura ha sido alcanzada.
+- _/check/ext_ok_: Indica que la temperatura ha sido alcanzada.
 - _/trajectoy/temp_cama_ : Indica la temperatura de consigna para el regulador
 - _/monitor/temp_extrusor_ : Permite el monitoreo de la temperatura actual
 
