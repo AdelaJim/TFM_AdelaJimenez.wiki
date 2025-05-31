@@ -22,6 +22,3 @@ Este proceso está gestionado por el nodo ExtruderControllerNode.
 - Sensor de temperatura acoplado al hotend del extrusor.
 - Placa de control ESP8266 encargada de regular el cartucho calefactor del extrusor y activar o desactivar los motores de extrusión.
 
-A continuació se muestra en esquema del hardware y las comexiones.
-FOTO DEL ESQUEMA
-WIP
