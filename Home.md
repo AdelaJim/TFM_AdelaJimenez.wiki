@@ -23,20 +23,20 @@ Nodos principales:
 Más detalles en la página [Arquitectura de nodos](https://github.com/AdelaJim/TFM_AdelaJimenez/wiki/Arquitectura)
 
 
-4. Interpretación y ejecución de G-code
+# 4. Interpretación y ejecución de G-code
 Módulo encargado de la lectura y transformación de instrucciones G-code en comandos ejecutables por el sistema ROS 2. Incluye conversión de datos a trayectorias compatibles con el UR10 y publicación coordinada de comandos de temperatura y extrusión.
 
 Más detalles en la página [Lectura de trayectoria desde GCode](https://github.com/AdelaJim/TFM_AdelaJimenez/wiki/Lectura-de-trayectoria-desde-GCode)
 
-5. Control de temperatura de la cama
+# 5. Control de temperatura de la cama
 Implementación de un sistema de control térmico para la plataforma de impresión, mediante comunicación serial con un microcontrolador. Permite configurar la temperatura en tiempo real y garantizar una base estable para la deposición.
 
 Más detalles en la página [Control térmico cama de impresión](https://github.com/AdelaJim/TFM_AdelaJimenez/wiki/Control-t%C3%A9rmico-cama-de-impresi%C3%B3n)
 
-6. Control y comunicación con el extrusor
+# 6. Control y comunicación con el extrusor
 Desarrollo de una interfaz entre ROS 2 y el extrusor BIQU H2 V2S, que permite controlar la temperatura y la activación del motor paso a paso, garantizando la sincronización con el movimiento del robot.
 
 Más detalles en la página [Comunicación y control del extrusor](https://github.com/AdelaJim/TFM_AdelaJimenez/wiki/Comunicaci%C3%B3n-y-control-del-extrusor)
 
-📄 Memoria del proyecto
+# Memoria del proyecto
 Puedes consultar el documento completo del Trabajo Fin de Máster en el siguiente enlace: [Memoria TFM](https://github.com/AdelaJim/TFM_AdelaJimenez/blob/main/TFM_Adela_Jim%C3%A9nez.pdf)
