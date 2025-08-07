@@ -4,21 +4,33 @@ Bienvenid@ a la documentación del proyecto de "Integración de la arquitectura 
 # 2. Contexto y Objetivos
 Este proyecto es una continuación del trabajo realizado por Miguel Lerín Alonso en su TFM "Diseño, Implementación y Validación de Arquitectura en ROS2 para Estación Robotizada de Fabricación Aditiva". Asimismo, se desarrolla en colaboración con el equipo de Ingenia 2024-2025, con el objetivo de seguir avanzando en su integración y optimización.
 
+Tiene como finalidad implementar una célula robótica basada en ROS 2 para la fabricación aditiva no planar mediante extrusión de material, integrando todos los elementos necesarios (robot, extrusor, cama calefactada, sensores y controladores) en una arquitectura modular, escalable y funcional.
+
+Los objetivos específicos son:
+
+- Diseñar y desarrollar una arquitectura software modular basada en ROS 2, que permita coordinar los distintos componentes del sistema. 
+- Implementar una máquina de estados que orqueste el proceso completo, desde la lectura del G-code hasta la ejecución física de la trayectoria.
+- Desarrollar y conectar nodos ROS 2 para la gestión térmica de la cama y del extrusor, sincronizados con el movimiento del robot.
+- Integrar el proceso de planificación de trayectorias cartesianas a partir de comandos G-code, considerando los requerimientos de deposición no planar.
+- Validar experimentalmente cada módulo de forma individual y conjunta, tanto en simulación como en la estación física.
+- Fabricar piezas reales bajo diferentes configuraciones de impresión, evaluando la estabilidad térmica, la sincronización de nodos y la robustez del sistema.
+
+
 # 3. Arquitectura
 El sistema se estructura en torno a una arquitectura modular basada en nodos ROS 2, cada uno responsable de una funcionalidad concreta. Esta modularidad permite el desarrollo y validación independiente de cada componente, mejorando la mantenibilidad y escalabilidad del sistema.
 
 Nodos principales:
-* GcodeParser: interpreta archivos G-code y extrae información de trayectoria, velocidades y parámetros térmicos.
+* **GcodeParser:** interpreta archivos G-code y extrae información de trayectoria, velocidades y parámetros térmicos.
 
-* CartesianPath: genera trayectorias cartesianas alcanzables por el robot a partir de los puntos extraídos del G-code (desarrollado en trabajos anteriores)
+* **CartesianPath:** genera trayectorias cartesianas alcanzables por el robot a partir de los puntos extraídos del G-code (desarrollado en trabajos anteriores)
 
-* ActionClient: envía las trayectorias al planificador y gestiona su ejecución (desarrollado en trabajos anteriores)
+* **ActionClient:** envía las trayectorias al planificador y gestiona su ejecución (desarrollado en trabajos anteriores)
 
-* BedController: regula la temperatura de la cama calefactada y monitoriza posibles errores.
+* **BedController:** regula la temperatura de la cama calefactada y monitoriza posibles errores.
 
-* ExtruderController: controla la temperatura y el motor del extrusor, sincronizándolo con el movimiento del robot.
+* **ExtruderController:** controla la temperatura y el motor del extrusor, sincronizándolo con el movimiento del robot.
 
-* MasterMind: nodo maestro que gestiona la máquina de estados y coordina todos los nodos según el estado del sistema.
+* **MasterMind:** nodo maestro que gestiona la máquina de estados y coordina todos los nodos según el estado del sistema.
 
 Más detalles en la página [Arquitectura de nodos](https://github.com/AdelaJim/TFM_AdelaJimenez/wiki/Arquitectura)
 
