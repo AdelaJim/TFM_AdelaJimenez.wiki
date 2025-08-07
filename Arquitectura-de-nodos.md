@@ -3,7 +3,6 @@ El sistema desarrollado se basa en una arquitectura modular, mediante la impleme
 Script donde podemos ver esta arquitectura implementada: [move_l_nodes.py](https://github.com/AdelaJim/TFM_AdelaJimenez/blob/main/workspace/ros_ur_driver/src/trayectories/trayectories/move_l_nodes.py)
 
 
-![Screenshot_2025-03-30-14-03-51-914_com yygg note app](https://github.com/user-attachments/assets/cb9e6060-eefb-4a68-9aa2-782a47a81dd5)
 ![rqt_style_master_centered_no_otros](https://github.com/user-attachments/assets/d09bf724-b80d-4575-91df-691e845be346)
 
 
@@ -98,6 +97,8 @@ Estados de funcionamiento:
 - **ERROR**: En caso de alguna anomalia de funcionamiento, se activa, provocando la detención.  (Este modo solo contempla algunos errores por ahora)
 + diagrama de los diferentes estados de funcionamiento. 
 
+<img width="801" height="686" alt="{CA755B05-1D9C-45DA-A95D-BC6E1536312A}" src="https://github.com/user-attachments/assets/1f98e88b-3fc7-443a-b90c-8a88611e0d97" />
+
 La comunicación se realiza mediante topics que interactuan con los diferentes nodos. En la siguiente imagen podemos ver un cuadro resumen de estos topics.
 
 ![{34F8B511-767A-45F3-BC27-1C2E489A59F4}](https://github.com/user-attachments/assets/9b897183-a4b7-4522-9333-eb6cbd68ed60)
@@ -108,3 +109,7 @@ Registra las posiciones articulares del robot y su estado. Para facilitar el an�
 Este registro comienza gracias a la publicación del topic _/arranca_logger_topic_
 
 [Más información sobre este nodo](https://github.com/Miguel-LA/TFM_MiguelLerinAlonso/blob/main/workspace/ros_ur_driver/src/rutine_launcher/rutine_launcher/super_logger_launcher.py)
+
+
+En la siguiente imagen podemos ver los diferentes sistemas hardware involucrados y sus elementos de conexión: 
+<img width="1234" height="678" alt="{174C5E10-E651-4FD8-96FB-5421A58EB83C}" src="https://github.com/user-attachments/assets/127933d3-e25c-4fdc-9e04-f5f15e46ffc6" />
